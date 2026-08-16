@@ -1,0 +1,13 @@
+# Python cache/compiled files
+__pycache__/
+*.pyc
+
+# Virtual environment (if you create one)
+venv/
+.venv/
+
+# PyCharm settings folder
+.idea/
+
+# Windows-generated files
+Thumbs.db

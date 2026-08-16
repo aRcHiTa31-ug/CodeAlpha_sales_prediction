@@ -1,0 +1,120 @@
+# Sales Prediction Using Python
+
+Predicting product sales from advertising spend (TV, Radio, Newspaper) using
+regression models, with EDA, feature importance analysis, and actionable
+business insights.
+
+## Overview
+
+This project builds a machine learning pipeline that:
+- Cleans and explores an advertising/sales dataset
+- Trains and compares **Linear Regression** and **Random Forest** models
+- Tunes the best model with `GridSearchCV`
+- Identifies which advertising channels actually drive sales
+- Forecasts sales under "what-if" spend scenarios (e.g. +20% TV budget)
+
+## Dataset
+
+`Advertising.csv` — 200 records with columns:
+
+| Column | Description |
+|---|---|
+| TV | Advertising spend on TV (in thousands) |
+| Radio | Advertising spend on Radio (in thousands) |
+| Newspaper | Advertising spend on Newspaper (in thousands) |
+| Sales | Product sales (in thousands of units) |
+
+## Results
+
+### Model comparison
+
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Linear Regression | 1.46 | 1.78 | 0.899 |
+| **Random Forest (tuned)** | **0.62** | **0.77** | **0.983** |
+
+Random Forest outperformed Linear Regression, capturing non-linear
+relationships between spend and sales. Best hyperparameters found via
+`GridSearchCV`: `n_estimators=300`, `max_depth=10`, `min_samples_split=2`.
+
+### What drives sales?
+
+| Feature | Importance |
+|---|---|
+| TV | 62.5% |
+| Radio | 36.2% |
+| Newspaper | 1.3% |
+
+**TV is the dominant driver of sales**, Radio is a meaningful secondary
+driver, and **Newspaper spend has almost no measurable effect**.
+
+![Feature Importance](feature_importance.png)
+
+### Model fit
+
+![Actual vs Predicted](actual_vs_predicted.png)
+
+### Spend vs. Sales relationships
+
+| TV | Radio | Newspaper |
+|---|---|---|
+| ![TV](TV_vs_sales.png) | ![Radio](Radio_vs_sales.png) | ![Newspaper](Newspaper_vs_sales.png) |
+
+### Correlation heatmap
+
+![Correlation Heatmap](correlation_heatmap.png)
+
+## Business Insights
+
+1. **Reallocate Newspaper budget** — it contributes almost nothing to
+   sales; shifting that spend to TV or Radio would likely improve ROI.
+2. **TV spend has the strongest, most linear payoff** — prioritize it when
+   scaling advertising budgets.
+3. **Radio shows a solid secondary effect** — a good complement to TV in a
+   balanced media mix.
+4. **Diminishing returns**: check the TV/Radio scatter plots for
+   flattening at high spend levels — that signals saturation, where
+   additional budget stops paying off.
+
+## Project Structure
+
+```
+.
+├── Advertising.csv          # Dataset
+├── sales_prediction.py      # Main analysis & modeling script
+├── requirements.txt         # Python dependencies
+├── README.md
+├── correlation_heatmap.png  # Generated on run
+├── TV_vs_sales.png          # Generated on run
+├── Radio_vs_sales.png       # Generated on run
+├── Newspaper_vs_sales.png   # Generated on run
+├── feature_importance.png   # Generated on run
+└── actual_vs_predicted.png  # Generated on run
+```
+
+## How to Run
+
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/<aRcHiTa31-ug>/<CodeAlpha_sales_prediction>.git
+   cd <CodeAlpha_sales_prediction>
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run the script:
+   ```bash
+   python main.py
+   ```
+
+The script prints model metrics and business insights to the console, and
+saves all plots as PNG files in the project directory.
+
+## Tech Stack
+
+- **Python** — pandas, numpy
+- **Visualization** — matplotlib, seaborn
+- **Machine Learning** — scikit-learn (Linear Regression, Random Forest,
+  GridSearchCV)
+
